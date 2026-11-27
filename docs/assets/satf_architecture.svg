@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box{fill:#f8fafc;stroke:#334155;stroke-width:2;rx:16;ry:16}
+      .hot{fill:#fff7ed;stroke:#ea580c;stroke-width:2;rx:16;ry:16}
+      .cool{fill:#eff6ff;stroke:#2563eb;stroke-width:2;rx:16;ry:16}
+      .green{fill:#f0fdf4;stroke:#16a34a;stroke-width:2;rx:16;ry:16}
+      .purple{fill:#faf5ff;stroke:#9333ea;stroke-width:2;rx:16;ry:16}
+      .txt{font-family:Inter,Arial,sans-serif;font-size:20px;fill:#0f172a;font-weight:650}
+      .small{font-family:Inter,Arial,sans-serif;font-size:15px;fill:#334155}
+      .tiny{font-family:Inter,Arial,sans-serif;font-size:13px;fill:#475569}
+      .arrow{stroke:#334155;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+      .dashed{stroke-dasharray:7 6}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="txt" font-size="28">Sparse Active Thermal Front (SATF) Architecture</text>
+  <text x="600" y="70" text-anchor="middle" class="small">Authoritative propagation dipisah dari visual rendering; inactive world mendekati zero cost</text>
+
+  <rect x="70" y="115" width="300" height="150" class="green"/>
+  <text x="220" y="145" text-anchor="middle" class="txt">Object / Fuel Graph</text>
+  <text x="90" y="176" class="small">• material, fuel mass, moisture</text>
+  <text x="90" y="200" class="small">• ignition energy, conductivity</text>
+  <text x="90" y="224" class="small">• gameplay tags / destruction</text>
+  <text x="90" y="248" class="small">• object contact relationships</text>
+
+  <rect x="450" y="115" width="300" height="150" class="cool"/>
+  <text x="600" y="145" text-anchor="middle" class="txt">Sparse Hierarchical Tiles</text>
+  <text x="470" y="176" class="small">• octree / tile-tree indexing only</text>
+  <text x="470" y="200" class="small">• 4³–8³ cache-friendly tiles</text>
+  <text x="470" y="224" class="small">• fine fuel, coarse air/heat field</text>
+  <text x="470" y="248" class="small">• inactive tiles sleep / absent</text>
+
+  <rect x="830" y="115" width="300" height="150" class="hot"/>
+  <text x="980" y="145" text-anchor="middle" class="txt">Active Thermal Frontier</text>
+  <text x="850" y="176" class="small">• burning + heated candidates</text>
+  <text x="850" y="200" class="small">• compact active list / bitsets</text>
+  <text x="850" y="224" class="small">• conduction, convection, radiation</text>
+  <text x="850" y="248" class="small">• cost scales with front, not world</text>
+
+  <rect x="70" y="350" width="300" height="150" class="purple"/>
+  <text x="220" y="380" text-anchor="middle" class="txt">Event Priority Queue</text>
+  <text x="90" y="411" class="small">• drying → ignition → burnout</text>
+  <text x="90" y="435" class="small">• ember landing / suppression</text>
+  <text x="90" y="459" class="small">• deterministic time buckets</text>
+  <text x="90" y="483" class="small">• interior burning as countdown</text>
+
+  <rect x="450" y="350" width="300" height="150" class="hot"/>
+  <text x="600" y="380" text-anchor="middle" class="txt">Ember + Heat Events</text>
+  <text x="470" y="411" class="small">• sparse Lagrangian embers</text>
+  <text x="470" y="435" class="small">• wind-biased spot fires</text>
+  <text x="470" y="459" class="small">• negative heat / extinguishing</text>
+  <text x="470" y="483" class="small">• player, explosion, water input</text>
+
+  <rect x="830" y="350" width="300" height="150" class="green"/>
+  <text x="980" y="380" text-anchor="middle" class="txt">LOD + Replication</text>
+  <text x="850" y="411" class="small">• spatial, temporal, material LOD</text>
+  <text x="850" y="435" class="small">• refine near player / critical fire</text>
+  <text x="850" y="459" class="small">• replicate state transitions only</text>
+  <text x="850" y="483" class="small">• seeds + quantized aggregates</text>
+
+  <rect x="270" y="595" width="300" height="115" class="box"/>
+  <text x="420" y="627" text-anchor="middle" class="txt">Authoritative Gameplay State</text>
+  <text x="290" y="657" class="small">ignition, spread, fuel depletion,</text>
+  <text x="290" y="681" class="small">suppression, destruction triggers</text>
+
+  <rect x="650" y="595" width="300" height="115" class="box"/>
+  <text x="800" y="627" text-anchor="middle" class="txt">Visual Fire / Smoke / VFX</text>
+  <text x="670" y="657" class="small">procedural flames, particles, shaders,</text>
+  <text x="670" y="681" class="small">mesh damage — not source of truth</text>
+
+  <path d="M370 190 L450 190" class="arrow"/>
+  <path d="M750 190 L830 190" class="arrow"/>
+  <path d="M220 265 L220 350" class="arrow"/>
+  <path d="M600 265 L600 350" class="arrow"/>
+  <path d="M980 265 L980 350" class="arrow"/>
+  <path d="M370 425 L450 425" class="arrow"/>
+  <path d="M750 425 L830 425" class="arrow"/>
+  <path d="M980 500 L980 545 L800 545 L800 595" class="arrow"/>
+  <path d="M600 500 L600 545 L420 545 L420 595" class="arrow"/>
+  <path d="M570 650 L650 650" class="arrow dashed"/>
+
+  <text x="600" y="738" text-anchor="middle" class="tiny">Core hypothesis: propagation cost ≈ active frontier + events, instead of total dense world volume; rendering cost is independently budgeted.</text>
+</svg>
