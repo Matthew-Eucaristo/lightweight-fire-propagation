@@ -987,3 +987,23 @@ Ini punya peluang kuat menjadi paper karena:
 3. Benchmark pertama: voxel forest vs object arena.
 4. Target paper venue/gaya: journal-like independent paper vs workshop/game tech paper.
 5. Nama sistem final: SATF sementara; perlu cek collision/brand sebelum paper final.
+
+
+---
+
+## 16. Update prototype browser — measured evidence awal
+
+Setelah synthesis ini dibuat, prototype browser interaktif pertama telah diimplementasikan di repository yang sama. Demo membandingkan Dense voxel scan, Uniform coarse grid, Object graph, dan SATF pada voxel world 3D dengan kontrol wind, moisture, resolution, ignition, pause/step/reset, active-frontier visualization, dan automated benchmark.
+
+Hasil single-run browser pada medium world 80×24×80 = 153,600 voxels, fixed seed, center ignition, 150 steps/model:
+
+| Model | Mean ms/tick | Avg scanned units | Burning end | Model memory estimate |
+|---|---:|---:|---:|---:|
+| Dense voxel | 5.57 ms | 153,600 | 553 | 2.1 MB |
+| Uniform grid | 0.10 ms | 1,600 | 2 | 0.2 MB |
+| Object graph | 0.04 ms | 36 | 3 | 0.2 MB |
+| **SATF** | **0.12 ms** | **178** | **571** | **0.3 MB** |
+
+SATF sekitar **45.6× lebih cepat daripada Dense** pada run ini. Ini adalah evidence awal yang mendukung hipotesis active-front scaling, tetapi belum cukup untuk klaim paper final karena masih single-browser prototype, single seed, memory estimate, dan baseline sederhana.
+
+Detail implementasi, screenshot, recording, kontrol, dan caveats tersedia di [demo.md](demo.md).

@@ -2,7 +2,7 @@
 
 Riset dan benchmark artifacts untuk membangun **fire propagation system 3D real-time yang ringan tetapi physically plausible** untuk game — dari voxel world seperti Minecraft/Roblox sampai realistic 3D game world.
 
-> Status saat ini: **literature synthesis + proposed architecture**. Implementasi benchmark belum dimulai; tahap berikutnya adalah prototype dense-voxel vs object-only vs SATF.
+> Status saat ini: **literature synthesis + proposed architecture + interactive browser prototype**. Demo SATF vs baseline sudah bisa dijalankan; benchmark native/paper-grade masih tahap berikutnya.
 
 ## Kesimpulan utama
 
@@ -22,13 +22,44 @@ Prinsip first-principles utamanya:
 
 ![SATF architecture](docs/assets/satf_architecture.svg)
 
+
+## Interactive demo
+
+Demo browser bisa dijalankan lokal:
+
+```bash
+npm install
+npm run dev
+```
+
+Demo mencakup kontrol model, world size, wind speed/angle, moisture, sim rate, ignition center/line/random/manual click, pause/step/reset, heat coloring, active-frontier debug, live metrics, dan automated comparison benchmark.
+
+[![Benchmark SATF vs baselines](docs/assets/demo-benchmark.webp)](docs/demo.md)
+
+[![Zoomed fire visualization](docs/assets/demo-fire-zoom.webp)](docs/demo.md)
+
+[Watch recording](docs/assets/demo-fire-test.mp4) · [Dokumentasi demo lengkap](docs/demo.md)
+
+### Browser benchmark evidence terbaru
+
+Medium world 80×24×80 = 153,600 voxels, fixed seed, center ignition, 150 steps/model:
+
+| Model | Mean ms/tick | Avg scanned units | Burning end | Model memory estimate |
+|---|---:|---:|---:|---:|
+| Dense voxel | 5.57 ms | 153,600 | 553 | 2.1 MB |
+| Uniform grid | 0.10 ms | 1,600 | 2 | 0.2 MB |
+| Object graph | 0.04 ms | 36 | 3 | 0.2 MB |
+| **SATF** | **0.12 ms** | **178** | **571** | **0.3 MB** |
+
+Dalam run browser ini SATF **45.6× lebih cepat dari Dense** dengan burning-end count setara/lebih besar. Uniform/Object lebih murah tetapi fidelity spread tidak setara. Angka adalah prototype evidence, bukan final paper-grade benchmark.
+
 ## Visualisasi utama
 
 ### 1. Qualitative trade-off map
 
 ![Qualitative trade-off map](docs/assets/qualitative_tradeoff_map.svg)
 
-Peta ini merangkum trade-off realism vs runtime/memory cost dari literature. Posisi bersifat qualitative synthesis, bukan direct benchmark. SATF adalah target arsitektur yang diusulkan, belum measured result.
+Peta ini merangkum trade-off realism vs runtime/memory cost dari literature. Posisi bersifat qualitative synthesis, bukan direct benchmark. SATF adalah target arsitektur yang diusulkan; measured browser prototype tersedia di bagian interactive demo, tetapi posisi realism di map ini masih qualitative.
 
 ### 2. CPU scaling dari thesis VR 2024
 
@@ -66,10 +97,11 @@ Model konseptual: dense voxel scan tumbuh dengan world volume, sedangkan SATF me
 - [Research synthesis lengkap](docs/research-synthesis.md) — literature review, first principles, SATF architecture, novelty, paper roadmap.
 - [Literature matrix](docs/literature-matrix.md) — comparison paper/thesis/industry system per metode, evidence, limitation.
 - [Benchmark plan](docs/benchmark-plan.md) — baseline, scenario, metrics, implementation roadmap.
+- [Interactive demo](docs/demo.md) — cara menjalankan, kontrol, benchmark evidence, caveats.
 
 ## Rencana implementasi berikutnya
 
-1. Buat portable core benchmark harness.
+1. Buat portable core benchmark harness native/WebWorker.
 2. Implementasi 3 baseline:
    - dense voxel thermal CA;
    - object-only graph propagation;
@@ -89,7 +121,7 @@ Model konseptual: dense voxel scan tumbuh dengan world volume, sedangkan SATF me
 
 ## Catatan batasan
 
-- Belum ada measured result untuk SATF; semua chart SATF saat ini bersifat proposed target/conceptual.
+- Browser prototype sudah memberi measured evidence awal, tetapi belum paper-grade; chart konseptual tetap dilabeli terpisah dari measured benchmark.
 - Angka performa dari literature tidak directly comparable karena hardware, timestep, scene, dan metric berbeda.
 - Full PDF beberapa thesis institusional sulit diakses; keterbatasan akses dicatat eksplisit di research synthesis.
 - Repository ini belum memilih license final.

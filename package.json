@@ -1,0 +1,32 @@
+{
+  "name": "lightweight-fire-propagation",
+  "version": "1.0.0",
+  "description": "Riset dan benchmark artifacts untuk membangun **fire propagation system 3D real-time yang ringan tetapi physically plausible** untuk game — dari voxel world seperti Minecraft/Roblox sampai realistic 3D game world.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Matthew-Eucaristo/lightweight-fire-propagation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Matthew-Eucaristo/lightweight-fire-propagation/issues"
+  },
+  "homepage": "https://github.com/Matthew-Eucaristo/lightweight-fire-propagation#readme",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

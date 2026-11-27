@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SATF Fire Propagation Demo</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <main id="ui">
+      <section class="panel hero-panel">
+        <div class="eyebrow">Interactive research demo</div>
+        <h1>Sparse Active Thermal Front</h1>
+        <p>
+          Bandingkan Dense Voxel, Uniform Grid, Object Graph, dan SATF secara live.
+          Klik voxel/terrain untuk ignition.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <div class="control-row two">
+          <label>Model
+            <select id="model">
+              <option value="satf" selected>SATF sparse active front</option>
+              <option value="dense">Dense voxel scan</option>
+              <option value="uniform">Uniform coarse grid</option>
+              <option value="object">Object graph</option>
+            </select>
+          </label>
+          <label>World
+            <select id="worldSize">
+              <option value="small">Small 64×20×64</option>
+              <option value="medium" selected>Medium 80×24×80</option>
+              <option value="large">Large 96×28×96</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="control-row sliders">
+          <label>Wind speed <span id="windSpeedValue">3.0</span>
+            <input id="windSpeed" type="range" min="0" max="10" step="0.1" value="3" />
+          </label>
+          <label>Wind angle <span id="windAngleValue">35°</span>
+            <input id="windAngle" type="range" min="0" max="360" step="1" value="35" />
+          </label>
+          <label>Moisture <span id="moistureValue">0.35</span>
+            <input id="moisture" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </label>
+          <label>Sim rate <span id="simRateValue">15 Hz</span>
+            <input id="simRate" type="range" min="5" max="30" step="1" value="15" />
+          </label>
+        </div>
+
+        <div class="button-grid">
+          <button id="igniteCenter">Ignite center</button>
+          <button id="igniteLine">Ignite line</button>
+          <button id="igniteRandom">Ignite random</button>
+          <button id="pause">Pause</button>
+          <button id="stepOnce">Step</button>
+          <button id="reset">Reset</button>
+        </div>
+
+        <div class="toggles">
+          <label><input id="showHeat" type="checkbox" checked /> Heat colors</label>
+          <label><input id="showFrontier" type="checkbox" checked /> Active frontier</label>
+          <label><input id="autoRotate" type="checkbox" /> Auto rotate</label>
+        </div>
+      </section>
+
+      <section class="panel metrics">
+        <h2>Live metrics</h2>
+        <div class="metric-grid">
+          <div><span>ms/tick</span><strong id="metricMs">0.00</strong></div>
+          <div><span>p95</span><strong id="metricP95">0.00</strong></div>
+          <div><span>active updates</span><strong id="metricActive">0</strong></div>
+          <div><span>burning</span><strong id="metricBurning">0</strong></div>
+          <div><span>model memory</span><strong id="metricMemory">0 MB</strong></div>
+          <div><span>render FPS</span><strong id="metricFps">0</strong></div>
+        </div>
+        <p class="note" id="modelNote"></p>
+      </section>
+
+      <section class="panel benchmark">
+        <div class="benchmark-head">
+          <div>
+            <h2>Automated comparison</h2>
+            <p>Fixed seed, center ignition, 150 simulation steps per model. Memory adalah representation estimate; Uniform/Object lebih murah tetapi fidelity spread tidak setara.</p>
+          </div>
+          <button id="runBenchmark">Run benchmark</button>
+        </div>
+        <div id="benchmarkStatus">Belum dijalankan.</div>
+        <div id="benchmarkResults"></div>
+      </section>
+    </main>
+
+    <div id="hint">Drag: orbit · Wheel: zoom · Right drag: pan · Click fire/terrain: ignite</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
